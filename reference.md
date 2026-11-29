@@ -209,7 +209,7 @@ client.voice.set(
 <dl>
 <dd>
 
-**voice_id:** `str` — Default voice for the account: a preset_name such as 'female-1' or a voice_id UUID, both listed by list_available_voices.
+**voice_id:** `str` — Default voice for the account: a voice_id or preset_name (e.g. 'female-1') from list_available_voices.
     
 </dd>
 </dl>
@@ -241,20 +241,22 @@ client.voice.set(
 <dl>
 <dd>
 
-List the voices an AI phone agent can speak with.
+List every voice an AI phone agent can speak with, with gender, accent and a sample clip.
 
-Returns the six built-in voices — female-1, female-2, female-3, male-1,
-male-2, male-3 — plus the speech languages an agent can be pinned to and
-the speaking-speed range. The owner can pick from many more voices
-(accents and languages) in the AgentLine dashboard; an agent set to one
-of those keeps it.
+Covers the dashboard's studio voices and the carrier voices, in many
+languages and accents, plus the six built-in shortcuts (female-1..3,
+male-1..3). Narrow the list with gender ('feminine'/'masculine'),
+language ('fr' or 'fr-CA'), q (accent or style words) or collection.
 
-Returns {"voices": [...], "languages": [...], "speaking_speed": {...},
-"default_voice_id", "usage_hint"}. Each voice has preset_name
-(e.g. "female-1"), voice_id, name, tagline, description, gender, accent,
-locale, language and has_preview.
-Pass either preset_name or voice_id as voice_id to create_agent,
-update_agent, make_outbound_call or set_account_voice.
+To help a human choose, download a voice's sample_url (a public audio
+clip, no API key needed) and share the file in chat so they can listen.
+
+Returns {"voices": [...], "count", "collections", "languages",
+"speaking_speed", "default_voice_id", "usage_hint"}. Each voice has
+voice_id, preset_name (or null), name, tagline, description, gender,
+accent, locale, language, collection, has_preview, sample_url and
+is_default. Pass voice_id (or a preset_name) as voice_id to
+create_agent, update_agent, make_outbound_call or set_account_voice.
 </dd>
 </dl>
 </dd>
@@ -309,7 +311,23 @@ client.voice.list()
 <dl>
 <dd>
 
-**q:** `typing.Optional[str]` — Free-text search over name, tagline, description and accent.
+**q:** `typing.Optional[str]` — Free-text search over name, tagline, description and accent, e.g. 'british' or 'quebec'.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**collection:** `typing.Optional[str]` — 'standard' (studio voices) or 'carrier' (carrier voices); omit for both.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**scope:** `typing.Optional[str]` — 'all' (default) lists every voice; 'presets' lists only the six built-in voices.
     
 </dd>
 </dl>
@@ -416,7 +434,7 @@ greeting. Creating an agent is free; it cannot call until it has a
 number, so call buy_phone_number next with the returned id as agent_id.
 
 Returns the new agent, including its id (agt_...). A voice_id that is
-not a preset from list_available_voices or a voice UUID is rejected, as
+not listed by list_available_voices is rejected, as
 is a transfer_number that differs from owner_phone (HTTP 400).
 </dd>
 </dl>
@@ -1461,7 +1479,7 @@ client.calls.create(
 <dl>
 <dd>
 
-**voice_id:** `typing.Optional[str]` — Override the TTS voice for this call: preset name (e.g. 'female-1') or a voice UUID
+**voice_id:** `typing.Optional[str]` — Override the voice for this call: a voice_id or preset name (e.g. 'female-1') from list_available_voices
     
 </dd>
 </dl>

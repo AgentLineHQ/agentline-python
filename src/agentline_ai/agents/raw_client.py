@@ -89,7 +89,7 @@ class RawAgentsClient:
         number, so call buy_phone_number next with the returned id as agent_id.
 
         Returns the new agent, including its id (agt_...). A voice_id that is
-        not a preset from list_available_voices or a voice UUID is rejected, as
+        not listed by list_available_voices is rejected, as
         is a transfer_number that differs from owner_phone (HTTP 400).
 
         Parameters
@@ -489,7 +489,7 @@ class AsyncRawAgentsClient:
         number, so call buy_phone_number next with the returned id as agent_id.
 
         Returns the new agent, including its id (agt_...). A voice_id that is
-        not a preset from list_available_voices or a voice UUID is rejected, as
+        not listed by list_available_voices is rejected, as
         is a transfer_number that differs from owner_phone (HTTP 400).
 
         Parameters

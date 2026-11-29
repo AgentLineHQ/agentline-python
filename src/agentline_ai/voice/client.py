@@ -114,7 +114,7 @@ class VoiceClient:
         Parameters
         ----------
         voice_id : str
-            Default voice for the account: a preset_name such as 'female-1' or a voice_id UUID, both listed by list_available_voices.
+            Default voice for the account: a voice_id or preset_name (e.g. 'female-1') from list_available_voices.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -144,23 +144,27 @@ class VoiceClient:
         gender: typing.Optional[str] = None,
         language: typing.Optional[str] = None,
         q: typing.Optional[str] = None,
+        collection: typing.Optional[str] = None,
+        scope: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.Any:
         """
-        List the voices an AI phone agent can speak with.
+        List every voice an AI phone agent can speak with, with gender, accent and a sample clip.
 
-        Returns the six built-in voices — female-1, female-2, female-3, male-1,
-        male-2, male-3 — plus the speech languages an agent can be pinned to and
-        the speaking-speed range. The owner can pick from many more voices
-        (accents and languages) in the AgentLine dashboard; an agent set to one
-        of those keeps it.
+        Covers the dashboard's studio voices and the carrier voices, in many
+        languages and accents, plus the six built-in shortcuts (female-1..3,
+        male-1..3). Narrow the list with gender ('feminine'/'masculine'),
+        language ('fr' or 'fr-CA'), q (accent or style words) or collection.
 
-        Returns {"voices": [...], "languages": [...], "speaking_speed": {...},
-        "default_voice_id", "usage_hint"}. Each voice has preset_name
-        (e.g. "female-1"), voice_id, name, tagline, description, gender, accent,
-        locale, language and has_preview.
-        Pass either preset_name or voice_id as voice_id to create_agent,
-        update_agent, make_outbound_call or set_account_voice.
+        To help a human choose, download a voice's sample_url (a public audio
+        clip, no API key needed) and share the file in chat so they can listen.
+
+        Returns {"voices": [...], "count", "collections", "languages",
+        "speaking_speed", "default_voice_id", "usage_hint"}. Each voice has
+        voice_id, preset_name (or null), name, tagline, description, gender,
+        accent, locale, language, collection, has_preview, sample_url and
+        is_default. Pass voice_id (or a preset_name) as voice_id to
+        create_agent, update_agent, make_outbound_call or set_account_voice.
 
         Parameters
         ----------
@@ -171,7 +175,13 @@ class VoiceClient:
             Language ('en') or locale ('en-GB') to filter by.
 
         q : typing.Optional[str]
-            Free-text search over name, tagline, description and accent.
+            Free-text search over name, tagline, description and accent, e.g. 'british' or 'quebec'.
+
+        collection : typing.Optional[str]
+            'standard' (studio voices) or 'carrier' (carrier voices); omit for both.
+
+        scope : typing.Optional[str]
+            'all' (default) lists every voice; 'presets' lists only the six built-in voices.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -190,7 +200,9 @@ class VoiceClient:
         )
         client.voice.list()
         """
-        _response = self._raw_client.list(gender=gender, language=language, q=q, request_options=request_options)
+        _response = self._raw_client.list(
+            gender=gender, language=language, q=q, collection=collection, scope=scope, request_options=request_options
+        )
         return _response.data
 
 
@@ -314,7 +326,7 @@ class AsyncVoiceClient:
         Parameters
         ----------
         voice_id : str
-            Default voice for the account: a preset_name such as 'female-1' or a voice_id UUID, both listed by list_available_voices.
+            Default voice for the account: a voice_id or preset_name (e.g. 'female-1') from list_available_voices.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -352,23 +364,27 @@ class AsyncVoiceClient:
         gender: typing.Optional[str] = None,
         language: typing.Optional[str] = None,
         q: typing.Optional[str] = None,
+        collection: typing.Optional[str] = None,
+        scope: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.Any:
         """
-        List the voices an AI phone agent can speak with.
+        List every voice an AI phone agent can speak with, with gender, accent and a sample clip.
 
-        Returns the six built-in voices — female-1, female-2, female-3, male-1,
-        male-2, male-3 — plus the speech languages an agent can be pinned to and
-        the speaking-speed range. The owner can pick from many more voices
-        (accents and languages) in the AgentLine dashboard; an agent set to one
-        of those keeps it.
+        Covers the dashboard's studio voices and the carrier voices, in many
+        languages and accents, plus the six built-in shortcuts (female-1..3,
+        male-1..3). Narrow the list with gender ('feminine'/'masculine'),
+        language ('fr' or 'fr-CA'), q (accent or style words) or collection.
 
-        Returns {"voices": [...], "languages": [...], "speaking_speed": {...},
-        "default_voice_id", "usage_hint"}. Each voice has preset_name
-        (e.g. "female-1"), voice_id, name, tagline, description, gender, accent,
-        locale, language and has_preview.
-        Pass either preset_name or voice_id as voice_id to create_agent,
-        update_agent, make_outbound_call or set_account_voice.
+        To help a human choose, download a voice's sample_url (a public audio
+        clip, no API key needed) and share the file in chat so they can listen.
+
+        Returns {"voices": [...], "count", "collections", "languages",
+        "speaking_speed", "default_voice_id", "usage_hint"}. Each voice has
+        voice_id, preset_name (or null), name, tagline, description, gender,
+        accent, locale, language, collection, has_preview, sample_url and
+        is_default. Pass voice_id (or a preset_name) as voice_id to
+        create_agent, update_agent, make_outbound_call or set_account_voice.
 
         Parameters
         ----------
@@ -379,7 +395,13 @@ class AsyncVoiceClient:
             Language ('en') or locale ('en-GB') to filter by.
 
         q : typing.Optional[str]
-            Free-text search over name, tagline, description and accent.
+            Free-text search over name, tagline, description and accent, e.g. 'british' or 'quebec'.
+
+        collection : typing.Optional[str]
+            'standard' (studio voices) or 'carrier' (carrier voices); omit for both.
+
+        scope : typing.Optional[str]
+            'all' (default) lists every voice; 'presets' lists only the six built-in voices.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -406,5 +428,7 @@ class AsyncVoiceClient:
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.list(gender=gender, language=language, q=q, request_options=request_options)
+        _response = await self._raw_client.list(
+            gender=gender, language=language, q=q, collection=collection, scope=scope, request_options=request_options
+        )
         return _response.data
