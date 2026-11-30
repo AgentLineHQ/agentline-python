@@ -1495,6 +1495,14 @@ client.calls.create(
 <dl>
 <dd>
 
+**speech_language:** `typing.Optional[str]` — Language the person you are calling speaks, for this call ONLY, as a locale such as 'es-419' (Spanish), 'ar-SA' (Arabic), 'fr-FR' or 'en-US'. The agent listens and speaks in it, keeping its voice's gender with a native accent where one exists. Set it for any call not in the agent's own language; omitted, the agent's speech_language applies.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>

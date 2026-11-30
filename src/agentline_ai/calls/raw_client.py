@@ -119,6 +119,7 @@ class RawCallsClient:
         initial_greeting: typing.Optional[str] = OMIT,
         voice_id: typing.Optional[str] = OMIT,
         from_number_id: typing.Optional[str] = OMIT,
+        speech_language: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[typing.Any]:
         """
@@ -165,6 +166,9 @@ class RawCallsClient:
         from_number_id : typing.Optional[str]
             Specific phone number ID to call from; defaults to the agent's assigned number
 
+        speech_language : typing.Optional[str]
+            Language the person you are calling speaks, for this call ONLY, as a locale such as 'es-419' (Spanish), 'ar-SA' (Arabic), 'fr-FR' or 'en-US'. The agent listens and speaks in it, keeping its voice's gender with a native accent where one exists. Set it for any call not in the agent's own language; omitted, the agent's speech_language applies.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -183,6 +187,7 @@ class RawCallsClient:
                 "initial_greeting": initial_greeting,
                 "voice_id": voice_id,
                 "from_number_id": from_number_id,
+                "speech_language": speech_language,
             },
             headers={
                 "content-type": "application/json",
@@ -622,6 +627,7 @@ class AsyncRawCallsClient:
         initial_greeting: typing.Optional[str] = OMIT,
         voice_id: typing.Optional[str] = OMIT,
         from_number_id: typing.Optional[str] = OMIT,
+        speech_language: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[typing.Any]:
         """
@@ -668,6 +674,9 @@ class AsyncRawCallsClient:
         from_number_id : typing.Optional[str]
             Specific phone number ID to call from; defaults to the agent's assigned number
 
+        speech_language : typing.Optional[str]
+            Language the person you are calling speaks, for this call ONLY, as a locale such as 'es-419' (Spanish), 'ar-SA' (Arabic), 'fr-FR' or 'en-US'. The agent listens and speaks in it, keeping its voice's gender with a native accent where one exists. Set it for any call not in the agent's own language; omitted, the agent's speech_language applies.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -686,6 +695,7 @@ class AsyncRawCallsClient:
                 "initial_greeting": initial_greeting,
                 "voice_id": voice_id,
                 "from_number_id": from_number_id,
+                "speech_language": speech_language,
             },
             headers={
                 "content-type": "application/json",
