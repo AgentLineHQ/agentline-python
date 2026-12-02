@@ -4,7 +4,7 @@ dynamic = ["version"]
 
 [tool.poetry]
 name = "agentline-ai"
-version = "0.0.54"
+version = "0.0.55"
 description = ""
 readme = "README.md"
 authors = []
