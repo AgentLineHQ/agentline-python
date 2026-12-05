@@ -77,14 +77,17 @@ class RawNumbersClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[typing.Any]:
         """
-        Buy a US or Canadian phone number for your AI agent.
+        Buy a US + Canada or UK phone number for your AI agent.
 
-        Buys a real +1 number from the carrier, attaches it to the agent and
+        Buys a real number from the carrier (+1 for country "US" or "CA", a +44 7
+        mobile number for "GB"), attaches it to the agent and
         uses an included subscription number, or charges $3.00 to the wallet. Once attached, the agent can make
-        outbound calls and answers inbound calls on this number. Existing numbers retain their carrier.
-        Each agent can have only one active number.
+        outbound calls, answers inbound calls and sends and receives SMS on this number. Existing numbers retain their carrier.
+        Each agent can have only one active number. UK numbers are always
+        mobile numbers with no area code choice: number_type "tollfree" is refused
+        and area_code and pattern are ignored for them.
 
-        Free trial: an account that has never paid gets its first local number
+        Free trial: an account that has never paid gets its first local US or Canada number
         free (cost 0, trial true, trial_ends_at). That purchase starts a 7-day
         trial with 10 call minutes and 10 SMS. The number stays with the account
         after a top-up or plan purchase, or when the balance covers the monthly
@@ -109,16 +112,16 @@ class RawNumbersClient:
             ID of the AI agent to assign this phone number to (e.g. 'agt_abc123')
 
         country : typing.Optional[str]
-            Country code for the phone number ('US' or 'CA')
+            Country code for the phone number: 'US' or 'CA' (+1), or 'GB' for a UK mobile number (+44 7, voice and SMS; 'UK' is accepted too)
 
         number_type : typing.Optional[str]
             'local' for a number in a geographic area code, or 'tollfree' for a toll-free 8xx number
 
         area_code : typing.Optional[str]
-            For local numbers, the area code the number should be in, written as 3 digits (US e.g. '212' NYC, '415' SF; Canada e.g. '416' Toronto, '604' Vancouver, '514' Montreal); other values make the purchase fail. For tollfree, a prefix such as '800' or '888' narrows the search and other values are ignored. Omit to take any available number.
+            For local numbers, the area code the number should be in, written as 3 digits (US e.g. '212' NYC, '415' SF; Canada e.g. '416' Toronto, '604' Vancouver, '514' Montreal); other values make the purchase fail. For tollfree, a prefix such as '800' or '888' narrows the search and other values are ignored. Omit to take any available number. Not used for UK (GB) numbers, which have no area code choice.
 
         pattern : typing.Optional[str]
-            Legacy search: digits the local number must contain, e.g. '555'. Used only for local numbers when area_code is omitted; prefer area_code.
+            Legacy search: digits the local number must contain, e.g. '555'. Used only for local numbers when area_code is omitted; prefer area_code. Not used for UK (GB) numbers.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -189,9 +192,9 @@ class RawNumbersClient:
         Each agent can only have ONE active number.
 
         Query params:
-          - phone_number: E.164 format (e.g. "+12125551234")
+          - phone_number: E.164 format (e.g. "+12125551234", or "+447700900123" for the UK)
           - agent_id: agent to attach to
-          - country: "US" (default) or "CA" — both are +1, so say which
+          - country: "US" (default) or "CA" — both are +1, so say which — or "GB" for a UK number
 
         Parameters
         ----------
@@ -432,14 +435,17 @@ class AsyncRawNumbersClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[typing.Any]:
         """
-        Buy a US or Canadian phone number for your AI agent.
+        Buy a US + Canada or UK phone number for your AI agent.
 
-        Buys a real +1 number from the carrier, attaches it to the agent and
+        Buys a real number from the carrier (+1 for country "US" or "CA", a +44 7
+        mobile number for "GB"), attaches it to the agent and
         uses an included subscription number, or charges $3.00 to the wallet. Once attached, the agent can make
-        outbound calls and answers inbound calls on this number. Existing numbers retain their carrier.
-        Each agent can have only one active number.
+        outbound calls, answers inbound calls and sends and receives SMS on this number. Existing numbers retain their carrier.
+        Each agent can have only one active number. UK numbers are always
+        mobile numbers with no area code choice: number_type "tollfree" is refused
+        and area_code and pattern are ignored for them.
 
-        Free trial: an account that has never paid gets its first local number
+        Free trial: an account that has never paid gets its first local US or Canada number
         free (cost 0, trial true, trial_ends_at). That purchase starts a 7-day
         trial with 10 call minutes and 10 SMS. The number stays with the account
         after a top-up or plan purchase, or when the balance covers the monthly
@@ -464,16 +470,16 @@ class AsyncRawNumbersClient:
             ID of the AI agent to assign this phone number to (e.g. 'agt_abc123')
 
         country : typing.Optional[str]
-            Country code for the phone number ('US' or 'CA')
+            Country code for the phone number: 'US' or 'CA' (+1), or 'GB' for a UK mobile number (+44 7, voice and SMS; 'UK' is accepted too)
 
         number_type : typing.Optional[str]
             'local' for a number in a geographic area code, or 'tollfree' for a toll-free 8xx number
 
         area_code : typing.Optional[str]
-            For local numbers, the area code the number should be in, written as 3 digits (US e.g. '212' NYC, '415' SF; Canada e.g. '416' Toronto, '604' Vancouver, '514' Montreal); other values make the purchase fail. For tollfree, a prefix such as '800' or '888' narrows the search and other values are ignored. Omit to take any available number.
+            For local numbers, the area code the number should be in, written as 3 digits (US e.g. '212' NYC, '415' SF; Canada e.g. '416' Toronto, '604' Vancouver, '514' Montreal); other values make the purchase fail. For tollfree, a prefix such as '800' or '888' narrows the search and other values are ignored. Omit to take any available number. Not used for UK (GB) numbers, which have no area code choice.
 
         pattern : typing.Optional[str]
-            Legacy search: digits the local number must contain, e.g. '555'. Used only for local numbers when area_code is omitted; prefer area_code.
+            Legacy search: digits the local number must contain, e.g. '555'. Used only for local numbers when area_code is omitted; prefer area_code. Not used for UK (GB) numbers.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -544,9 +550,9 @@ class AsyncRawNumbersClient:
         Each agent can only have ONE active number.
 
         Query params:
-          - phone_number: E.164 format (e.g. "+12125551234")
+          - phone_number: E.164 format (e.g. "+12125551234", or "+447700900123" for the UK)
           - agent_id: agent to attach to
-          - country: "US" (default) or "CA" — both are +1, so say which
+          - country: "US" (default) or "CA" — both are +1, so say which — or "GB" for a UK number
 
         Parameters
         ----------
