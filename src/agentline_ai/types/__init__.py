@@ -6,15 +6,44 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .abilities_replace import AbilitiesReplace
+    from .abilities_replace_mode import AbilitiesReplaceMode
+    from .ability_list import AbilityList
+    from .ability_out import AbilityOut
+    from .ability_result_ack import AbilityResultAck
+    from .ability_result_in import AbilityResultIn
+    from .ability_result_in_data import AbilityResultInData
+    from .ability_result_in_error import AbilityResultInError
+    from .ability_run_list import AbilityRunList
+    from .ability_run_out import AbilityRunOut
+    from .ability_run_out_result import AbilityRunOutResult
+    from .ability_test import AbilityTest
+    from .ability_test_result import AbilityTestResult
+    from .ability_test_result_data import AbilityTestResultData
+    from .ability_write import AbilityWrite
+    from .ability_write_audience import AbilityWriteAudience
+    from .ability_write_binding import AbilityWriteBinding
+    from .ability_write_kind import AbilityWriteKind
     from .account_webhook_config import AccountWebhookConfig
     from .action import Action
     from .agent_id_poll_request import AgentIdPollRequest
     from .agent_id_start_request import AgentIdStartRequest
+    from .agent_listen import AgentListen
+    from .agent_listen_audience import AgentListenAudience
+    from .agent_listen_result import AgentListenResult
     from .agent_out import AgentOut
     from .agent_voice_update import AgentVoiceUpdate
     from .api_key_webhook_config import ApiKeyWebhookConfig
     from .call_context import CallContext
     from .call_context_disposition import CallContextDisposition
+    from .call_fact_in import CallFactIn
+    from .call_fact_in_confidence import CallFactInConfidence
+    from .call_listen import CallListen
+    from .call_listen_result import CallListenResult
+    from .call_state import CallState
+    from .call_state_reasoner import CallStateReasoner
+    from .call_state_talker import CallStateTalker
+    from .call_state_update import CallStateUpdate
     from .contact_create import ContactCreate
     from .contact_fact_list import ContactFactList
     from .contact_fact_out import ContactFactOut
@@ -53,15 +82,44 @@ if typing.TYPE_CHECKING:
     from .webhook_capabilities import WebhookCapabilities
     from .webhook_created import WebhookCreated
 _dynamic_imports: typing.Dict[str, str] = {
+    "AbilitiesReplace": ".abilities_replace",
+    "AbilitiesReplaceMode": ".abilities_replace_mode",
+    "AbilityList": ".ability_list",
+    "AbilityOut": ".ability_out",
+    "AbilityResultAck": ".ability_result_ack",
+    "AbilityResultIn": ".ability_result_in",
+    "AbilityResultInData": ".ability_result_in_data",
+    "AbilityResultInError": ".ability_result_in_error",
+    "AbilityRunList": ".ability_run_list",
+    "AbilityRunOut": ".ability_run_out",
+    "AbilityRunOutResult": ".ability_run_out_result",
+    "AbilityTest": ".ability_test",
+    "AbilityTestResult": ".ability_test_result",
+    "AbilityTestResultData": ".ability_test_result_data",
+    "AbilityWrite": ".ability_write",
+    "AbilityWriteAudience": ".ability_write_audience",
+    "AbilityWriteBinding": ".ability_write_binding",
+    "AbilityWriteKind": ".ability_write_kind",
     "AccountWebhookConfig": ".account_webhook_config",
     "Action": ".action",
     "AgentIdPollRequest": ".agent_id_poll_request",
     "AgentIdStartRequest": ".agent_id_start_request",
+    "AgentListen": ".agent_listen",
+    "AgentListenAudience": ".agent_listen_audience",
+    "AgentListenResult": ".agent_listen_result",
     "AgentOut": ".agent_out",
     "AgentVoiceUpdate": ".agent_voice_update",
     "ApiKeyWebhookConfig": ".api_key_webhook_config",
     "CallContext": ".call_context",
     "CallContextDisposition": ".call_context_disposition",
+    "CallFactIn": ".call_fact_in",
+    "CallFactInConfidence": ".call_fact_in_confidence",
+    "CallListen": ".call_listen",
+    "CallListenResult": ".call_listen_result",
+    "CallState": ".call_state",
+    "CallStateReasoner": ".call_state_reasoner",
+    "CallStateTalker": ".call_state_talker",
+    "CallStateUpdate": ".call_state_update",
     "ContactCreate": ".contact_create",
     "ContactFactList": ".contact_fact_list",
     "ContactFactOut": ".contact_fact_out",
@@ -124,15 +182,44 @@ def __dir__():
 
 
 __all__ = [
+    "AbilitiesReplace",
+    "AbilitiesReplaceMode",
+    "AbilityList",
+    "AbilityOut",
+    "AbilityResultAck",
+    "AbilityResultIn",
+    "AbilityResultInData",
+    "AbilityResultInError",
+    "AbilityRunList",
+    "AbilityRunOut",
+    "AbilityRunOutResult",
+    "AbilityTest",
+    "AbilityTestResult",
+    "AbilityTestResultData",
+    "AbilityWrite",
+    "AbilityWriteAudience",
+    "AbilityWriteBinding",
+    "AbilityWriteKind",
     "AccountWebhookConfig",
     "Action",
     "AgentIdPollRequest",
     "AgentIdStartRequest",
+    "AgentListen",
+    "AgentListenAudience",
+    "AgentListenResult",
     "AgentOut",
     "AgentVoiceUpdate",
     "ApiKeyWebhookConfig",
     "CallContext",
     "CallContextDisposition",
+    "CallFactIn",
+    "CallFactInConfidence",
+    "CallListen",
+    "CallListenResult",
+    "CallState",
+    "CallStateReasoner",
+    "CallStateTalker",
+    "CallStateUpdate",
     "ContactCreate",
     "ContactFactList",
     "ContactFactOut",

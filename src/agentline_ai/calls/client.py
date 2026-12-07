@@ -93,6 +93,7 @@ class CallsClient:
         voice_id: typing.Optional[str] = OMIT,
         from_number_id: typing.Optional[str] = OMIT,
         speech_language: typing.Optional[str] = OMIT,
+        stay_on_line: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.Any:
         """
@@ -114,6 +115,9 @@ class CallsClient:
         from_number, to_number, direction, status and started_at; the call runs
         on its own. Check get_call_details for progress and call
         get_call_transcript once status is completed.
+
+        To help the voice during the call, set stay_on_line to true and then loop
+        on await_call_event: it hands you each question the voice cannot answer.
 
         Test line: any +1 555 number (e.g. +15555550100) reaches no one. The call
         is not dialled or billed; it returns status 'completed' with test=true
@@ -141,6 +145,9 @@ class CallsClient:
 
         speech_language : typing.Optional[str]
             Language the person you are calling speaks, for this call ONLY, as a locale such as 'es-419' (Spanish), 'ar-SA' (Arabic), 'fr-FR' or 'en-US'. The agent listens and speaks in it, keeping its voice's gender with a native accent where one exists. Set it for any call not in the agent's own language; omitted, the agent's speech_language applies.
+
+        stay_on_line : typing.Optional[bool]
+            true: you will stay on this call. Right after this returns, call await_call_event with the call id and keep calling it until the call ends. When the person asks something the voice does not know, that tool hands you the question and you answer it while they wait. Needs no webhook or connector. false: the voice handles the call alone.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -170,6 +177,7 @@ class CallsClient:
             voice_id=voice_id,
             from_number_id=from_number_id,
             speech_language=speech_language,
+            stay_on_line=stay_on_line,
             request_options=request_options,
         )
         return _response.data
@@ -462,6 +470,7 @@ class AsyncCallsClient:
         voice_id: typing.Optional[str] = OMIT,
         from_number_id: typing.Optional[str] = OMIT,
         speech_language: typing.Optional[str] = OMIT,
+        stay_on_line: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.Any:
         """
@@ -483,6 +492,9 @@ class AsyncCallsClient:
         from_number, to_number, direction, status and started_at; the call runs
         on its own. Check get_call_details for progress and call
         get_call_transcript once status is completed.
+
+        To help the voice during the call, set stay_on_line to true and then loop
+        on await_call_event: it hands you each question the voice cannot answer.
 
         Test line: any +1 555 number (e.g. +15555550100) reaches no one. The call
         is not dialled or billed; it returns status 'completed' with test=true
@@ -510,6 +522,9 @@ class AsyncCallsClient:
 
         speech_language : typing.Optional[str]
             Language the person you are calling speaks, for this call ONLY, as a locale such as 'es-419' (Spanish), 'ar-SA' (Arabic), 'fr-FR' or 'en-US'. The agent listens and speaks in it, keeping its voice's gender with a native accent where one exists. Set it for any call not in the agent's own language; omitted, the agent's speech_language applies.
+
+        stay_on_line : typing.Optional[bool]
+            true: you will stay on this call. Right after this returns, call await_call_event with the call id and keep calling it until the call ends. When the person asks something the voice does not know, that tool hands you the question and you answer it while they wait. Needs no webhook or connector. false: the voice handles the call alone.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -547,6 +562,7 @@ class AsyncCallsClient:
             voice_id=voice_id,
             from_number_id=from_number_id,
             speech_language=speech_language,
+            stay_on_line=stay_on_line,
             request_options=request_options,
         )
         return _response.data
