@@ -31,6 +31,11 @@ class WebhookCapabilities(UniversalBaseModel):
     Pushes partial/progress updates while it works.
     """
 
+    call_wake: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Answers an inbound call's wake. call.received then carries a wake object with the call's listen_url: start listening there at once (the MCP tool await_call_event does it) and answer the voice's questions on that call. The phone keeps ringing for a few seconds while your runtime starts.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

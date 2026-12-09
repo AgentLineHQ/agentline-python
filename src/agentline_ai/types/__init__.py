@@ -32,6 +32,8 @@ if typing.TYPE_CHECKING:
     from .agent_listen_audience import AgentListenAudience
     from .agent_listen_result import AgentListenResult
     from .agent_out import AgentOut
+    from .agent_standby import AgentStandby
+    from .agent_standby_result import AgentStandbyResult
     from .agent_voice_update import AgentVoiceUpdate
     from .api_key_webhook_config import ApiKeyWebhookConfig
     from .call_context import CallContext
@@ -76,6 +78,7 @@ if typing.TYPE_CHECKING:
     from .message_out import MessageOut
     from .otp_request import OtpRequest
     from .pay_discovery_body import PayDiscoveryBody
+    from .relay_setting import RelaySetting
     from .validation_error import ValidationError
     from .validation_error_loc_item import ValidationErrorLocItem
     from .verify_request import VerifyRequest
@@ -108,6 +111,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AgentListenAudience": ".agent_listen_audience",
     "AgentListenResult": ".agent_listen_result",
     "AgentOut": ".agent_out",
+    "AgentStandby": ".agent_standby",
+    "AgentStandbyResult": ".agent_standby_result",
     "AgentVoiceUpdate": ".agent_voice_update",
     "ApiKeyWebhookConfig": ".api_key_webhook_config",
     "CallContext": ".call_context",
@@ -152,6 +157,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MessageOut": ".message_out",
     "OtpRequest": ".otp_request",
     "PayDiscoveryBody": ".pay_discovery_body",
+    "RelaySetting": ".relay_setting",
     "ValidationError": ".validation_error",
     "ValidationErrorLocItem": ".validation_error_loc_item",
     "VerifyRequest": ".verify_request",
@@ -208,6 +214,8 @@ __all__ = [
     "AgentListenAudience",
     "AgentListenResult",
     "AgentOut",
+    "AgentStandby",
+    "AgentStandbyResult",
     "AgentVoiceUpdate",
     "ApiKeyWebhookConfig",
     "CallContext",
@@ -252,6 +260,7 @@ __all__ = [
     "MessageOut",
     "OtpRequest",
     "PayDiscoveryBody",
+    "RelaySetting",
     "ValidationError",
     "ValidationErrorLocItem",
     "VerifyRequest",
