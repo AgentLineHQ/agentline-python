@@ -119,6 +119,7 @@ class RawCallsClient:
         initial_greeting: typing.Optional[str] = OMIT,
         voice_id: typing.Optional[str] = OMIT,
         from_number_id: typing.Optional[str] = OMIT,
+        on_behalf_of: typing.Optional[str] = OMIT,
         speech_language: typing.Optional[str] = OMIT,
         stay_on_line: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -132,6 +133,13 @@ class RawCallsClient:
         is billed to the account at $0.12 per minute, first minute charged in
         full, so confirm with the user first. Not idempotent: every successful
         call dials again.
+
+        AI notice: a call placed through a connector (an OAuth-connected MCP
+        client) opens with the words "Hello, this is an AI assistant calling on
+        behalf of <on_behalf_of>. This call is transcribed.", spoken before the
+        greeting. Set on_behalf_of to the user's or business's name; without it
+        the notice says "on someone's behalf". The words spoken are kept as a
+        transcript; no audio recording is kept.
 
         Prerequisites: an agent with an active number from buy_phone_number
         (HTTP 400 otherwise), plus remaining subscription minutes or at least
@@ -172,6 +180,9 @@ class RawCallsClient:
         from_number_id : typing.Optional[str]
             Specific phone number ID to call from; defaults to the agent's assigned number
 
+        on_behalf_of : typing.Optional[str]
+            Connector calls only: the name of the person or business this call is made for, e.g. 'Dana Lee' or 'Lee Dental'. A call placed through a connector opens with the spoken notice 'Hello, this is an AI assistant calling on behalf of <name>. This call is transcribed.', and says 'on someone's behalf' when this is omitted. Ignored on calls placed with an API key.
+
         speech_language : typing.Optional[str]
             Language the person you are calling speaks, for this call ONLY, as a locale such as 'es-419' (Spanish), 'ar-SA' (Arabic), 'fr-FR' or 'en-US'. The agent listens and speaks in it, keeping its voice's gender with a native accent where one exists. Set it for any call not in the agent's own language; omitted, the agent's speech_language applies.
 
@@ -196,6 +207,7 @@ class RawCallsClient:
                 "initial_greeting": initial_greeting,
                 "voice_id": voice_id,
                 "from_number_id": from_number_id,
+                "on_behalf_of": on_behalf_of,
                 "speech_language": speech_language,
                 "stay_on_line": stay_on_line,
             },
@@ -637,6 +649,7 @@ class AsyncRawCallsClient:
         initial_greeting: typing.Optional[str] = OMIT,
         voice_id: typing.Optional[str] = OMIT,
         from_number_id: typing.Optional[str] = OMIT,
+        on_behalf_of: typing.Optional[str] = OMIT,
         speech_language: typing.Optional[str] = OMIT,
         stay_on_line: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -650,6 +663,13 @@ class AsyncRawCallsClient:
         is billed to the account at $0.12 per minute, first minute charged in
         full, so confirm with the user first. Not idempotent: every successful
         call dials again.
+
+        AI notice: a call placed through a connector (an OAuth-connected MCP
+        client) opens with the words "Hello, this is an AI assistant calling on
+        behalf of <on_behalf_of>. This call is transcribed.", spoken before the
+        greeting. Set on_behalf_of to the user's or business's name; without it
+        the notice says "on someone's behalf". The words spoken are kept as a
+        transcript; no audio recording is kept.
 
         Prerequisites: an agent with an active number from buy_phone_number
         (HTTP 400 otherwise), plus remaining subscription minutes or at least
@@ -690,6 +710,9 @@ class AsyncRawCallsClient:
         from_number_id : typing.Optional[str]
             Specific phone number ID to call from; defaults to the agent's assigned number
 
+        on_behalf_of : typing.Optional[str]
+            Connector calls only: the name of the person or business this call is made for, e.g. 'Dana Lee' or 'Lee Dental'. A call placed through a connector opens with the spoken notice 'Hello, this is an AI assistant calling on behalf of <name>. This call is transcribed.', and says 'on someone's behalf' when this is omitted. Ignored on calls placed with an API key.
+
         speech_language : typing.Optional[str]
             Language the person you are calling speaks, for this call ONLY, as a locale such as 'es-419' (Spanish), 'ar-SA' (Arabic), 'fr-FR' or 'en-US'. The agent listens and speaks in it, keeping its voice's gender with a native accent where one exists. Set it for any call not in the agent's own language; omitted, the agent's speech_language applies.
 
@@ -714,6 +737,7 @@ class AsyncRawCallsClient:
                 "initial_greeting": initial_greeting,
                 "voice_id": voice_id,
                 "from_number_id": from_number_id,
+                "on_behalf_of": on_behalf_of,
                 "speech_language": speech_language,
                 "stay_on_line": stay_on_line,
             },
