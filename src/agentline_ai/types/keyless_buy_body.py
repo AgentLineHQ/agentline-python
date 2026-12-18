@@ -44,7 +44,7 @@ class KeylessBuyBody(UniversalBaseModel):
 
     country: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Country code: 'US' or 'CA'
+    Country code: 'US' or 'CA'. UK numbers need an AgentLine account (POST /v1/numbers) and cannot be bought here.
     """
 
     number_type: typing.Optional[str] = pydantic.Field(default=None)
