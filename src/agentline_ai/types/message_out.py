@@ -65,12 +65,12 @@ class MessageOut(UniversalBaseModel):
 
     cost: typing.Optional[float] = pydantic.Field(default=None)
     """
-    USD this send was charged at: $0.02 for up to two segments, then $0.02 per segment; 0 when a trial or the test line covered it. From a UK (+44) number: $0.08 per segment, every segment, from the wallet
+    USD this send was charged at: $0.02 for up to two segments, then $0.02 per segment; 0 when the plan or the test line covered it. From a UK (+44) number: $0.08 per segment, every segment, from the wallet
     """
 
     billed_from: typing.Optional[str] = pydantic.Field(default=None)
     """
-    'wallet' when the text was sent from a UK number: UK texts are never covered by a plan or trial
+    'wallet' when the text was sent from a UK number: UK texts are never covered by a plan
     """
 
     billing_note: typing.Optional[str] = pydantic.Field(default=None)
