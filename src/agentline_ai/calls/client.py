@@ -123,13 +123,14 @@ class CallsClient:
         from_number, to_number, direction, status and started_at; the call runs
         on its own.
 
-        When the response says stay_on_line: true, stay on the call: loop on
-        await_call_event (REST: POST the listen_url in the response) until it
-        says 'ended'. It hands you each question the voice cannot answer. That is
-        the default for an agent with no connector or webhook; set stay_on_line
-        to true to force it, false to turn it off. Otherwise check
-        get_call_details for progress. Either way, call get_call_transcript once
-        the call is over.
+        You placed the call, so stay on it. When the response says
+        stay_on_line: true, loop on await_call_event (REST: POST the listen_url
+        in the response) until it says 'ended'. It hands you each question the
+        voice cannot answer; the agent's webhook is not asked while you listen.
+        That is the default; only an agent with a connected connector is left
+        out (true includes it, false turns listening off). Otherwise check
+        get_call_details. Either way, call get_call_transcript once the call
+        is over.
 
         Test line: any +1 555 number (e.g. +15555550100) reaches no one. The call
         is not dialled or billed; it returns status 'completed' with test=true
@@ -162,7 +163,7 @@ class CallsClient:
             Language the person you are calling speaks, for this call ONLY, as a locale such as 'es-419' (Spanish), 'ar-SA' (Arabic), 'fr-FR' or 'en-US'. The agent listens and speaks in it, keeping its voice's gender with a native accent where one exists. Set it for any call not in the agent's own language; omitted, the agent's speech_language applies.
 
         stay_on_line : typing.Optional[bool]
-            Whether you stay on this call. Omit it: you can stay on the call whenever the agent has no connector or webhook that already answers for it, and the response says so with stay_on_line: true. Then call await_call_event with the call id right away and keep calling it until the call ends. When the person asks something the voice does not know, that tool hands you the question and you answer it while they wait. Needs no webhook or connector. true: always stay on this call, even when a connector or webhook is set up. false: never; the voice handles the call alone.
+            Whether you stay on this call. Omit it: you can stay on every call you place, and the response says so with stay_on_line: true. Then call await_call_event with the call id right away and keep calling it until the call ends. When the person asks something the voice does not know, that tool hands you the question and you answer it while they wait. Needs no webhook or connector; with a webhook, the call's questions come to you instead of it while you listen, and go to it as before if you never do. An agent whose connector is connected is the one exception: the connector answers, and the response has no stay_on_line. true: always stay on this call, connector or not; the voice asks only you. false: never listen; the voice handles the call alone or with the agent's webhook or connector.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -516,13 +517,14 @@ class AsyncCallsClient:
         from_number, to_number, direction, status and started_at; the call runs
         on its own.
 
-        When the response says stay_on_line: true, stay on the call: loop on
-        await_call_event (REST: POST the listen_url in the response) until it
-        says 'ended'. It hands you each question the voice cannot answer. That is
-        the default for an agent with no connector or webhook; set stay_on_line
-        to true to force it, false to turn it off. Otherwise check
-        get_call_details for progress. Either way, call get_call_transcript once
-        the call is over.
+        You placed the call, so stay on it. When the response says
+        stay_on_line: true, loop on await_call_event (REST: POST the listen_url
+        in the response) until it says 'ended'. It hands you each question the
+        voice cannot answer; the agent's webhook is not asked while you listen.
+        That is the default; only an agent with a connected connector is left
+        out (true includes it, false turns listening off). Otherwise check
+        get_call_details. Either way, call get_call_transcript once the call
+        is over.
 
         Test line: any +1 555 number (e.g. +15555550100) reaches no one. The call
         is not dialled or billed; it returns status 'completed' with test=true
@@ -555,7 +557,7 @@ class AsyncCallsClient:
             Language the person you are calling speaks, for this call ONLY, as a locale such as 'es-419' (Spanish), 'ar-SA' (Arabic), 'fr-FR' or 'en-US'. The agent listens and speaks in it, keeping its voice's gender with a native accent where one exists. Set it for any call not in the agent's own language; omitted, the agent's speech_language applies.
 
         stay_on_line : typing.Optional[bool]
-            Whether you stay on this call. Omit it: you can stay on the call whenever the agent has no connector or webhook that already answers for it, and the response says so with stay_on_line: true. Then call await_call_event with the call id right away and keep calling it until the call ends. When the person asks something the voice does not know, that tool hands you the question and you answer it while they wait. Needs no webhook or connector. true: always stay on this call, even when a connector or webhook is set up. false: never; the voice handles the call alone.
+            Whether you stay on this call. Omit it: you can stay on every call you place, and the response says so with stay_on_line: true. Then call await_call_event with the call id right away and keep calling it until the call ends. When the person asks something the voice does not know, that tool hands you the question and you answer it while they wait. Needs no webhook or connector; with a webhook, the call's questions come to you instead of it while you listen, and go to it as before if you never do. An agent whose connector is connected is the one exception: the connector answers, and the response has no stay_on_line. true: always stay on this call, connector or not; the voice asks only you. false: never listen; the voice handles the call alone or with the agent's webhook or connector.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
