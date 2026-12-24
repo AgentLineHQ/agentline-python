@@ -4,10 +4,16 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .action_operation import ActionOperation
 
 
 class Action(UniversalBaseModel):
-    operation: str = pydantic.Field()
+    recipient_consent: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Required for real calls. Only true when the user explicitly confirms the recipient agreed to this individual AI call. No campaigns or unsolicited calls.
+    """
+
+    operation: ActionOperation = pydantic.Field()
     """
     One of: buy_phone_number, create_agent, delete_agent, delete_webhook, hangup_call, make_outbound_call, release_phone_number, reset_account_voice, set_account_voice, set_webhook, submit_feedback, test_webhook, update_agent
     """

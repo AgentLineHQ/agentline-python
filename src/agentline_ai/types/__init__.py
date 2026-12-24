@@ -26,6 +26,7 @@ if typing.TYPE_CHECKING:
     from .ability_write_kind import AbilityWriteKind
     from .account_webhook_config import AccountWebhookConfig
     from .action import Action
+    from .action_operation import ActionOperation
     from .agent_id_poll_request import AgentIdPollRequest
     from .agent_id_start_request import AgentIdStartRequest
     from .agent_listen import AgentListen
@@ -105,6 +106,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AbilityWriteKind": ".ability_write_kind",
     "AccountWebhookConfig": ".account_webhook_config",
     "Action": ".action",
+    "ActionOperation": ".action_operation",
     "AgentIdPollRequest": ".agent_id_poll_request",
     "AgentIdStartRequest": ".agent_id_start_request",
     "AgentListen": ".agent_listen",
@@ -208,6 +210,7 @@ __all__ = [
     "AbilityWriteKind",
     "AccountWebhookConfig",
     "Action",
+    "ActionOperation",
     "AgentIdPollRequest",
     "AgentIdStartRequest",
     "AgentListen",

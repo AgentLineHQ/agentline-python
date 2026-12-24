@@ -7,9 +7,9 @@
     "package_name": "agentline_ai",
     "timeout_in_seconds": 60
   },
-  "originGitCommit": "8a4a0d0bb74c2a98bdb9334c7918adeeed665ea1",
+  "originGitCommit": "43c7d5275914572bc7e5796ee270041bf2f4f406",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
   "ciProvider": "github",
-  "sdkVersion": "0.0.63"
+  "sdkVersion": "0.0.64"
 }
