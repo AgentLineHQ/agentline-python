@@ -256,7 +256,7 @@ class CallsClient:
 
         Arguments: call_id, turn_id and token from the event; context (the
         facts) and disposition (partial, progress, done, failed, noop or facts).
-        context is required unless disposition is noop. turn_id is required
+        context is required unless disposition is noop or failed. turn_id is required
         unless disposition is facts.
 
         Optional remember, with done or facts: keeps the answer in the agent's
@@ -286,7 +286,7 @@ class CallsClient:
         push_token : typing.Optional[str]
 
         context : typing.Optional[str]
-            The facts for the caller, in plain text, e.g. "John emailed yesterday about an invoice." The hosted voice rephrases them. Required unless disposition is noop.
+            The facts for the caller, in plain text, e.g. "John emailed yesterday about an invoice." The hosted voice rephrases them. Required unless disposition is noop or failed.
 
         disposition : typing.Optional[CallContextPushDisposition]
             What this push does with the open task. partial: one real fact so far, spoken now, task stays open. progress: a note for the voice, not spoken, task stays open. done (default): final facts, settles the task. failed: could not do it, settles the task. noop: settle the task with nothing to say; context not needed. facts: a briefing for the whole call at any time, no turn_id needed.
@@ -666,7 +666,7 @@ class AsyncCallsClient:
 
         Arguments: call_id, turn_id and token from the event; context (the
         facts) and disposition (partial, progress, done, failed, noop or facts).
-        context is required unless disposition is noop. turn_id is required
+        context is required unless disposition is noop or failed. turn_id is required
         unless disposition is facts.
 
         Optional remember, with done or facts: keeps the answer in the agent's
@@ -696,7 +696,7 @@ class AsyncCallsClient:
         push_token : typing.Optional[str]
 
         context : typing.Optional[str]
-            The facts for the caller, in plain text, e.g. "John emailed yesterday about an invoice." The hosted voice rephrases them. Required unless disposition is noop.
+            The facts for the caller, in plain text, e.g. "John emailed yesterday about an invoice." The hosted voice rephrases them. Required unless disposition is noop or failed.
 
         disposition : typing.Optional[CallContextPushDisposition]
             What this push does with the open task. partial: one real fact so far, spoken now, task stays open. progress: a note for the voice, not spoken, task stays open. done (default): final facts, settles the task. failed: could not do it, settles the task. noop: settle the task with nothing to say; context not needed. facts: a briefing for the whole call at any time, no turn_id needed.

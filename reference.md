@@ -1646,7 +1646,7 @@ aloud) and keeps them for the rest of the call.
 
 Arguments: call_id, turn_id and token from the event; context (the
 facts) and disposition (partial, progress, done, failed, noop or facts).
-context is required unless disposition is noop. turn_id is required
+context is required unless disposition is noop or failed. turn_id is required
 unless disposition is facts.
 
 Optional remember, with done or facts: keeps the answer in the agent's
@@ -1733,7 +1733,7 @@ client.calls.push_context(
 <dl>
 <dd>
 
-**context:** `typing.Optional[str]` — The facts for the caller, in plain text, e.g. "John emailed yesterday about an invoice." The hosted voice rephrases them. Required unless disposition is noop.
+**context:** `typing.Optional[str]` — The facts for the caller, in plain text, e.g. "John emailed yesterday about an invoice." The hosted voice rephrases them. Required unless disposition is noop or failed.
     
 </dd>
 </dl>
